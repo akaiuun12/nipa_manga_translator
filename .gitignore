@@ -1,0 +1,29 @@
+# Python Environments
+.env
+.venv/
+venv/
+env/
+
+# Python Caches & Builds
+__pycache__/
+*.py[cod]
+*.so
+build/
+dist/
+*.egg-info/
+
+# Data & Models
+dataset/
+test/
+models/*.pt
+models/*.pth
+models/*.onnx
+!models/.gitkeep
+
+# Gradio / HuggingFace
+.gradio/
+flagged/
+
+# OS Files
+.DS_Store
+Thumbs.db
