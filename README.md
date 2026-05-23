@@ -243,17 +243,18 @@ GEMINI_API_KEY=your_gemini_api_key_here
 
 ### 5. 모델 다운로드
 
-YOLO 모델은 `models/` 디렉토리에 배치합니다. 모델 파일은 다음 경로에 있어야 합니다:
+YOLO 모델은 `models/` 디렉토리에 배치합니다. 기본적으로 허깅페이스의 `comic-text-segmenter` 모델을 사용하도록 구성되어 있습니다. 모델 파일은 다음 경로에 있어야 합니다:
 
 ```
 models/
+├── comic-text-segmenter.pt
 ├── yolo_manga109_v2023.12.07_n_yv11.pt
 ├── yolo_manga109_v2023.12.07_s_yv11.pt
 ├── yolo_manga109_v2023.12.07_m_yv11.pt
 └── yolo_manga109_v2023.12.07_l_yv11.pt
 ```
 
-> **참고**: YOLO 모델 파일 크기가 크기 때문에 GitHub에 업로드되지 않을 수 있습니다. 포트폴리오를 위해 배포할 경우 Git LFS(Large File Storage)를 사용하거나, `huggingface-cli`를 통해 Hugging Face Space에 모델을 별도 업로드하십시오.
+> **참고**: 기본으로 제공되는 `comic-text-segmenter.pt`는 Hugging Face의 [ogkalu/comic-text-segmenter-yolov8m](https://huggingface.co/ogkalu/comic-text-segmenter-yolov8m)에서 가져온 모델입니다. 다른 모델 크기나 학습된 모델을 추가로 사용하려면 `.pt` 형식의 모델을 `models` 디렉토리에 추가하고 `app.py`의 `MODEL_PATHS`에 등록하세요. 모델 파일 크기가 크기 때문에 GitHub에 업로드되지 않을 수 있으니 Hugging Face Space 등에 배포할 때는 별도로 업로드 하거나 모델 다운로드 스크립트를 포함해야 합니다.
 
 ---
 

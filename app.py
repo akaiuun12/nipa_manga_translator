@@ -35,6 +35,7 @@ print("📦 Loading YOLO...")
 
 # 🔧 여러 모델 경로 지정
 MODEL_PATHS = [
+    "models/comic-text-segmenter.pt",
     "models/yolo_manga109_v2023.12.07_l_yv11.pt",
     "models/yolo_manga109_v2023.12.07_m_yv11.pt",
     "models/yolo_manga109_v2023.12.07_s_yv11.pt",

@@ -1,5 +1,13 @@
 import cv2
 import numpy as np
+import torch
+
+def _get_device():
+    if torch.cuda.is_available():
+        return "cuda"
+    if hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
 
 def draw_boxes_np(img_np, boxes_xyxy, labels=None, confs=None, color=(0, 192, 0), thickness=2):
     out = img_np.copy()
@@ -16,15 +24,19 @@ def draw_boxes_np(img_np, boxes_xyxy, labels=None, confs=None, color=(0, 192, 0)
     return out
 
 def detect_text_only(model, img_np):
-    result = model.predict(img_np, device="mps", verbose=False)[0]
+    result = model.predict(img_np, device=_get_device(), verbose=False)[0]
     
     boxes = result.boxes.xyxy.cpu().numpy()
     classes = result.boxes.cls.cpu().numpy().astype(int)
     confs = result.boxes.conf.cpu().numpy()
     names = result.names
 
-    # text만 남기기
-    filtered = [(b, names[c], conf) for b, c, conf in zip(boxes, classes, confs) if names[c] == "text"]
+    # text만 남기기 (다양한 클래스명 지원 및 폴백)
+    filtered = [(b, names[c], conf) for b, c, conf in zip(boxes, classes, confs) if "text" in names[c].lower() or "bubble" in names[c].lower()]
+    
+    if len(filtered) == 0 and len(boxes) > 0:
+        # 모델이 텍스트 관련 클래스명("text", "bubble" 등)을 가지지 않을 경우, 모든 바운딩 박스 반환
+        filtered = [(b, names[c], conf) for b, c, conf in zip(boxes, classes, confs)]
 
     # 박스가 없으면 원본 이미지 반환
     if len(filtered) == 0:

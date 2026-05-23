@@ -2,6 +2,7 @@
 
 import cv2
 import numpy as np
+import torch
 from PIL import Image
 
 # ⚠️ Lama Cleaner 라이브러리가 설치되어 있어야 합니다. (app_test.py에 설치 명령 포함됨)
@@ -10,12 +11,12 @@ from lama_cleaner.schema import Config, HDStrategy
 
 print("📦 Loading LaMa Inpainting Model...")
 # 💡 모델 로딩은 파일 로드 시 단 한 번만 실행되도록 전역에 위치
+_device = "cuda" if torch.cuda.is_available() else "cpu"
 try:
-    inpainting_model = LaMa(device='mps')
-    print("✅ LaMa Inpainting Model loaded successfully on 'mps'.")
+    inpainting_model = LaMa(device=_device)
+    print(f"✅ LaMa Inpainting Model loaded successfully on '{_device}'.")
 except Exception as e:
-    # mps를 지원하지 않는 환경을 위해 cpu로 폴백
-    print(f"⚠️ Failed to load LaMa on 'mps', falling back to 'cpu': {e}")
+    print(f"⚠️ Failed to load LaMa on '{_device}', falling back to 'cpu': {e}")
     inpainting_model = LaMa(device='cpu')
 
 

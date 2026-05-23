@@ -1,14 +1,17 @@
 # utils/app_compositor.py
 
+import platform
 import numpy as np
 import pandas as pd
 from PIL import Image, ImageDraw, ImageFont
-import textwrap # ❇️ [추가] 줄바꿈 처리를 위해 textwrap 임포트
+import textwrap
 
-# ⚠️ FONT_PATH는 반드시 사용자 시스템에 맞는 경로로 수정해야 합니다!
-# 예시: Windows - "C:/Windows/Fonts/malgun.ttf"
-# 예시: Mac - "/System/Library/Fonts/Supplemental/AppleSDGothicNeo.ttc"
-FONT_PATH = "/System/Library/Fonts/Supplemental/AppleSDGothicNeo.ttc" 
+if platform.system() == "Windows":
+    FONT_PATH = "C:/Windows/Fonts/malgun.ttf"
+elif platform.system() == "Darwin":
+    FONT_PATH = "/System/Library/Fonts/Supplemental/AppleSDGothicNeo.ttc"
+else:
+    FONT_PATH = "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc"
 
 TEXT_COLOR = (0, 0, 0)      # 검은색 텍스트
 BG_COLOR = (255, 255, 255)  # 말풍선 배경 (흰색으로 덮어씌움)
