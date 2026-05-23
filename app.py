@@ -1,15 +1,10 @@
 # app.py
 # Main Gradio web application for Auto Manga Translator
 
-# System Requirements:
-# - Mac Mini M1 (or compatible)
-# - Python 3.10.19+
-# - pip install torch==2.9.0 torchvision==0.24.0 numpy==2.2.6
-# - pip install google-genai==1.46.0
-# - pip install dotenv-0.9.9 python-dotenv-1.2.1
-# - pip install gradio==5.49.1 ultralytics==8.3.221 manga-ocr==0.1.14
-# - pip install lama-cleaner==1.2.5
-# - pip install onnxruntime==1.23.2
+# Setup:
+#   conda create -n manga python=3.11
+#   conda activate manga
+#   pip install -r requirements.txt
 
 # ✅ MPS 디바이스 호환성 문제 해결: MangaOCR을 CPU로 강제 실행
 # 이 환경 변수는 torch가 import되기 전에 설정되어야 함

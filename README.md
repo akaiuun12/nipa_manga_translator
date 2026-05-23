@@ -2,8 +2,8 @@
 
 > **AI 기반 만화 자동 번역 시스템** - YOLO 텍스트 감지, OCR, AI 번역, 인페인팅을 통합한 종합 만화 번역 솔루션
 
-[![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.9.0-orange.svg)](https://pytorch.org/)
+[![Python](https://img.shields.io/badge/Python-3.11-blue.svg)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.8%2B-orange.svg)](https://pytorch.org/)
 [![Gradio](https://img.shields.io/badge/Gradio-5.49.1-green.svg)](https://gradio.app/)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-red.svg)](LICENSE)
 
@@ -106,7 +106,7 @@
 
 | 카테고리 | 기술 | 버전 |
 |---------|------|------|
-| **Language** | Python | 3.10+ |
+| **Language** | Python | 3.11 |
 | **Deep Learning** | PyTorch | 2.9.0 |
 | **Computer Vision** | OpenCV, PIL | - |
 | **Object Detection** | YOLOv8/YOLOv11 (Ultralytics) | 8.3.221 |
@@ -194,7 +194,8 @@
 
 ### 필수 요구사항
 
-- Python 3.10 이상
+- [Miniconda](https://docs.conda.io/en/latest/miniconda.html) 또는 Anaconda
+- Python 3.11
 - CUDA 지원 GPU (선택사항, CPU도 가능)
 - 최소 8GB RAM (권장: 16GB+)
 
@@ -205,17 +206,14 @@ git clone https://github.com/your-username/auto_manga_translator.git
 cd auto_manga_translator
 ```
 
-### 2. 가상 환경 생성 및 활성화
+### 2. conda 환경 생성 및 활성화
 
 ```bash
-# 가상 환경 생성
-python -m venv venv
+# conda 환경 생성 (Python 3.11)
+conda create -n manga python=3.11
 
-# 활성화 (macOS/Linux)
-source venv/bin/activate
-
-# 활성화 (Windows)
-venv\Scripts\activate
+# 환경 활성화 (Windows/macOS/Linux 동일)
+conda activate manga
 ```
 
 ### 3. 의존성 설치
@@ -231,8 +229,11 @@ pip install -r requirements.txt
 만약 매번 입력하기 번거롭거나 서버에 기본 키를 세팅하고 싶다면, 프로젝트 루트에 `.env` 파일을 생성하여 다음과 같이 작성할 수 있습니다. (사용자가 UI에서 빈칸으로 두면 이 환경 변수 키를 사용하며, 과금을 방지하기 위해 1일 100회로 자동 제한됩니다.)
 
 ```bash
-# .env 파일 생성
+# .env 파일 생성 (macOS/Linux)
 touch .env
+
+# .env 파일 생성 (Windows PowerShell)
+New-Item .env
 ```
 
 `.env` 파일 내용:
@@ -263,6 +264,7 @@ models/
 ### 로컬 테스트 실행
 
 ```bash
+conda activate manga
 python app.py
 ```
 
